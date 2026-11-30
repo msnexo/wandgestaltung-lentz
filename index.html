@@ -1248,20 +1248,6 @@
   var t0 = performance.now(), faded = false, lastSpark = 0;
   function frame(t) {
     var el = t - t0; x.clearRect(0, 0, W, H);
-    /* Lichterkette */
-    x.save(); x.strokeStyle = "rgba(40,60,40,.9)"; x.lineWidth = 1.6; x.beginPath();
-    for (var px = 0; px <= W; px += 6) { var yy = wireY(px); px ? x.lineTo(px, yy) : x.moveTo(px, yy); } x.stroke();
-    for (var i = 0; i < bulbs.length; i++) { var b = bulbs[i], y0 = wireY(b.x), on = .45 + .55 * Math.max(0, Math.sin(t / 380 + b.p));
-      x.fillStyle = "#2c3a2c"; x.fillRect(b.x - 2, y0, 4, 4); x.globalAlpha = on; x.fillStyle = b.c; x.shadowColor = b.c; x.shadowBlur = 16 * on;
-      x.beginPath(); x.ellipse(b.x, y0 + 9, 3.6, 5.6, 0, 0, PI2); x.fill(); x.globalAlpha = 1; x.shadowBlur = 0; }
-    x.restore();
-    for (var s2 = 0; s2 < stars.length; s2++) { var st = stars[s2], tw = .5 + .5 * Math.sin(t / 260 + st.p); if (tw > .15) sparkle(st.x, st.y, st.r * tw, tw); }
-    /* Schneemann links, Baum rechts */
-    var pop = back(clamp((el - 300) / 800));
-    if (pop > 0) {
-      x.save(); x.translate(mob ? 30 : 92, ground); x.scale(sc * pop, sc * pop); snowman(t); x.restore();
-      x.save(); x.translate(W - (mob ? 34 : 120), ground); x.scale(sc * pop * 1.05, sc * pop * 1.05); tree(t); x.restore();
-    }
     /* Schlitten fährt einmal durch (1,2 s bis 7,8 s) */
     var sp = clamp((el - 1200) / 6600);
     if (sp > 0 && sp < 1) {
