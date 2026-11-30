@@ -1138,5 +1138,37 @@
 
 <script src="assets/js/main.js"></script>
 <script src="assets/js/cookie-consent.js"></script>
+<!-- Weihnachts-Schnee im Hero: 10 Sekunden, nur bis 06.01.2027 -->
+<script>
+(function () {
+  if (new Date() >= new Date(2027, 0, 7)) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var hero = document.querySelector(".hero"); if (!hero) return;
+  var c = document.createElement("canvas");
+  c.setAttribute("aria-hidden", "true");
+  c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;transition:opacity 1.6s ease";
+  hero.appendChild(c);
+  var x = c.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, flakes = [];
+  function size() { W = hero.offsetWidth; H = hero.offsetHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); window.addEventListener("resize", size);
+  var n = Math.round(Math.min(220, W * H / 6500));
+  for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H * 1.1 - H * 0.4, r: 1.2 + Math.random() * 3.4, s: 0.6 + Math.random() * 1.4, d: Math.random() * 6.28, o: 0.55 + Math.random() * 0.45 });
+  var t0 = performance.now(), stopAt = 10000, faded = false;
+  function frame(t) {
+    var el = t - t0;
+    x.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.s; f.d += 0.012; f.x += Math.sin(f.d) * 0.6;
+      if (f.y > H + 6 && el < stopAt - 2500) { f.y = -6; f.x = Math.random() * W; }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283);
+      x.fillStyle = "rgba(255,255,255," + f.o + ")"; x.shadowColor = "rgba(255,255,255,.8)"; x.shadowBlur = f.r * 2; x.fill();
+    }
+    if (el > stopAt - 1600 && !faded) { faded = true; c.style.opacity = "0"; }
+    if (el < stopAt) requestAnimationFrame(frame); else c.remove();
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
