@@ -1456,3 +1456,11 @@ a.reviews-badge:hover { transform: translateY(-2px); box-shadow: var(--shadow); 
   color: var(--text-muted);
   margin: 1.6em 0;
 }
+
+/* Variante 2 Handy hochkant: Video als ganzer 16:9-Streifen oben, Text darunter */
+@media (max-width: 768px) and (orientation: portrait) {
+  .hero { display: block; min-height: 0; background: #17112a; padding-bottom: 36px; }
+  .hero-video { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .hero-overlay { display: none; }
+  .hero-content { position: relative; padding-top: 26px; }
+}
